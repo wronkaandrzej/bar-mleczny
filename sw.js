@@ -1,4 +1,4 @@
-const C="bar-mleczny-056e897ccd",F=["./","manifest.webmanifest","ikona-180.png","ikona-192.png","ikona-512.png","ikona-maska-512.png"];
+const C="bar-mleczny-e343c0a9f6",F=["./","manifest.webmanifest","ikona-180.png","ikona-192.png","ikona-512.png","ikona-maska-512.png"];
 addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("bar-mleczny-")&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 // najpierw nowa wersja z sieci, a bez internetu ta zapisana w telefonie
